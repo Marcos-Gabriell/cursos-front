@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="topo">
+    <div class="container topo-conteudo">
+        <h1>&lt;/&gt; CodeCursos</h1>
+    </div>
+</header>
+
+<main class="container">
+    <form th:action="@{/cursos}" th:object="${curso}" method="post" class="form-caixa">
+        <h3 th:text="*{id} == null ? 'Novo curso' : 'Editar curso'">Novo curso</h3>
+
+        <input type="hidden" th:field="*{id}">
+
+        <label for="nome">Nome do curso</label>
+        <input type="text" th:field="*{nome}" required placeholder="Ex: Java Básico">
+
+        <label for="instrutor">Instrutor</label>
+        <input type="text" th:field="*{instrutor}" required placeholder="Ex: Ana Souza">
+
+        <label for="cargaHoraria">Carga horária (horas)</label>
+        <input type="number" th:field="*{cargaHoraria}" required min="1" placeholder="Ex: 40">
+
+        <div class="form-botoes">
+            <a th:href="@{/cursos}" class="btn btn-secundario">Cancelar</a>
+            <button type="submit" class="btn btn-primario">Salvar</button>
+        </div>
+    </form>
+</main>
+
+</body>
+</html>

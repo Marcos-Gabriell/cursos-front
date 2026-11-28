@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Cursos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="topo">
+    <div class="container topo-conteudo">
+        <h1>&lt;/&gt; CodeCursos</h1>
+        <a th:href="@{/cursos/novo}" class="btn btn-primario">+ Novo curso</a>
+    </div>
+</header>
+
+<main class="container">
+    <div class="titulo-secao">
+        <h2>Cursos cadastrados</h2>
+        <span class="contador" th:text="${#lists.size(cursos)} + ' curso(s)'">0 cursos</span>
+    </div>
+
+    <p th:if="${sucesso}" class="mensagem sucesso" th:text="${sucesso}"></p>
+    <p th:if="${erro}" class="mensagem erro" th:text="${erro}"></p>
+
+    <div class="grade">
+        <p th:if="${#lists.isEmpty(cursos)}" class="vazio">Nenhum curso cadastrado ainda.</p>
+
+        <div class="card" th:each="curso : ${cursos}">
+            <h3 th:text="${curso.nome}">Nome</h3>
+            <p th:text="'Instrutor: ' + ${curso.instrutor}">Instrutor</p>
+            <p th:text="'Carga horária: ' + ${curso.cargaHoraria} + 'h'">Carga</p>
+
+            <div class="card-botoes">
+                <a th:href="@{/cursos/{id}/editar(id=${curso.id})}" class="btn btn-editar">Editar</a>
+                <form th:action="@{/cursos/{id}/excluir(id=${curso.id})}" method="post"
+                      onsubmit="return confirm('Excluir este curso?')">
+                    <button type="submit" class="btn btn-excluir">Excluir</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
